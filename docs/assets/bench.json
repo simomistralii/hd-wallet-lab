@@ -1,0 +1,127 @@
+{
+  "note": "Median microseconds per call, from tools/bench.py on the BIP-39 test phrase.",
+  "hdw_version": "0.1.0",
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "platform": "Linux x86_64",
+  "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "date": "2026-12-20",
+  "repeats": 9,
+  "results": [
+    {
+      "group": "BIP-39",
+      "operation": "entropy to 12 words",
+      "median_us": 2.35
+    },
+    {
+      "group": "BIP-39",
+      "operation": "validate 12 words (checksum)",
+      "median_us": 116.02
+    },
+    {
+      "group": "BIP-39",
+      "operation": "words to seed (PBKDF2, 2048 rounds)",
+      "median_us": 1479.68
+    },
+    {
+      "group": "BIP-32",
+      "operation": "master key from seed",
+      "median_us": 4.87
+    },
+    {
+      "group": "BIP-32",
+      "operation": "hardened child (private)",
+      "median_us": 70.0
+    },
+    {
+      "group": "BIP-32",
+      "operation": "normal child from an xpub",
+      "median_us": 59.39
+    },
+    {
+      "group": "BIP-32",
+      "operation": "full path m/44'/0'/0'/0/0",
+      "median_us": 341.47
+    },
+    {
+      "group": "BIP-32",
+      "operation": "parse and validate an xprv",
+      "median_us": 12.73
+    },
+    {
+      "group": "SLIP-0010",
+      "operation": "ed25519 master key",
+      "median_us": 4.12
+    },
+    {
+      "group": "SLIP-0010",
+      "operation": "ed25519 path m/44'/501'/0'/0'",
+      "median_us": 224.73
+    },
+    {
+      "group": "Address",
+      "operation": "Bitcoin P2PKH (1...)",
+      "median_us": 16.12
+    },
+    {
+      "group": "Address",
+      "operation": "Bitcoin P2SH-P2WPKH (3...)",
+      "median_us": 16.74
+    },
+    {
+      "group": "Address",
+      "operation": "Bitcoin P2WPKH (bc1q...)",
+      "median_us": 29.6
+    },
+    {
+      "group": "Address",
+      "operation": "Ethereum EIP-55 (0x...)",
+      "median_us": 16.87
+    },
+    {
+      "group": "Address",
+      "operation": "Solana base58",
+      "median_us": 5.31
+    },
+    {
+      "group": "Address",
+      "operation": "Cosmos bech32",
+      "median_us": 40.81
+    },
+    {
+      "group": "Sign",
+      "operation": "Bitcoin signed message",
+      "median_us": 65.75
+    },
+    {
+      "group": "Sign",
+      "operation": "Ethereum EIP-191",
+      "median_us": 69.44
+    },
+    {
+      "group": "Sign",
+      "operation": "Solana ed25519",
+      "median_us": 81.23
+    },
+    {
+      "group": "Verify",
+      "operation": "Bitcoin signed message",
+      "median_us": 71.97
+    },
+    {
+      "group": "Verify",
+      "operation": "Ethereum EIP-191",
+      "median_us": 75.0
+    },
+    {
+      "group": "Verify",
+      "operation": "Solana ed25519",
+      "median_us": 120.65
+    },
+    {
+      "group": "End to end",
+      "operation": "words to all six addresses",
+      "median_us": 4070.44
+    }
+  ]
+}

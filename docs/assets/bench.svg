@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="928" viewBox="0 0 1010 928" role="img" aria-label="Median time per operation, log scale, from tools/bench.py">
+<title>Median time per operation, log scale, from tools/bench.py</title>
+<rect width="1010" height="928" rx="14" fill="#191919"/>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="24" y="38" font-size="20" fill="#efefef" font-weight="700">Where the time goes, from phrase to address</text>
+<text x="24" y="62" font-size="12.5" fill="#9c9c9c">Median per call, log scale · Python 3.13.18 on Intel(R) Xeon(R) Processor @ 2.10GHz · 2026-12-20</text>
+<line x1="330.0" y1="84" x2="330.0" y2="860" stroke="#3a3a3a" stroke-width="1"/>
+<text x="330" y="878" font-size="12" fill="#9c9c9c" text-anchor="middle">1 µs</text>
+<line x1="470.0" y1="84" x2="470.0" y2="860" stroke="#3a3a3a" stroke-width="1"/>
+<text x="470" y="878" font-size="12" fill="#9c9c9c" text-anchor="middle">10 µs</text>
+<line x1="610.0" y1="84" x2="610.0" y2="860" stroke="#3a3a3a" stroke-width="1"/>
+<text x="610" y="878" font-size="12" fill="#9c9c9c" text-anchor="middle">100 µs</text>
+<line x1="750.0" y1="84" x2="750.0" y2="860" stroke="#3a3a3a" stroke-width="1"/>
+<text x="750" y="878" font-size="12" fill="#9c9c9c" text-anchor="middle">1 ms</text>
+<line x1="890.0" y1="84" x2="890.0" y2="860" stroke="#3a3a3a" stroke-width="1"/>
+<text x="890" y="878" font-size="12" fill="#9c9c9c" text-anchor="middle">10 ms</text>
+<text x="24" y="104" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">BIP-39</text>
+<text x="316" y="127.5" font-size="13" fill="#efefef" text-anchor="end">entropy to 12 words</text>
+<path d="M330 114H377.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="389.95" y="127.5" font-size="12" fill="#efefef">2.4 µs</text>
+<text x="316" y="153.5" font-size="13" fill="#efefef" text-anchor="end">validate 12 words (checksum)</text>
+<path d="M330 140H615.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="627.035" y="153.5" font-size="12" fill="#efefef">116 µs</text>
+<text x="316" y="179.5" font-size="13" fill="#efefef" text-anchor="end">words to seed (PBKDF2, 2048 rounds)</text>
+<path d="M330 166H769.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#e76624"/>
+<text x="781.823" y="179.5" font-size="12" fill="#efefef">1.48 ms</text>
+<text x="24" y="204" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">BIP-32</text>
+<text x="316" y="227.5" font-size="13" fill="#efefef" text-anchor="end">master key from seed</text>
+<path d="M330 214H422.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="434.254" y="227.5" font-size="12" fill="#efefef">4.9 µs</text>
+<text x="316" y="253.5" font-size="13" fill="#efefef" text-anchor="end">hardened child (private)</text>
+<path d="M330 240H584.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="596.314" y="253.5" font-size="12" fill="#efefef">70.0 µs</text>
+<text x="316" y="279.5" font-size="13" fill="#efefef" text-anchor="end">normal child from an xpub</text>
+<path d="M330 266H574.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="586.32" y="279.5" font-size="12" fill="#efefef">59.4 µs</text>
+<text x="316" y="305.5" font-size="13" fill="#efefef" text-anchor="end">full path m/44&#x27;/0&#x27;/0&#x27;/0/0</text>
+<path d="M330 292H680.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="692.669" y="305.5" font-size="12" fill="#efefef">341 µs</text>
+<text x="316" y="331.5" font-size="13" fill="#efefef" text-anchor="end">parse and validate an xprv</text>
+<path d="M330 318H480.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="492.676" y="331.5" font-size="12" fill="#efefef">12.7 µs</text>
+<text x="24" y="356" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">SLIP-0010</text>
+<text x="316" y="379.5" font-size="13" fill="#efefef" text-anchor="end">ed25519 master key</text>
+<path d="M330 366H412.1a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="424.086" y="379.5" font-size="12" fill="#efefef">4.1 µs</text>
+<text x="316" y="405.5" font-size="13" fill="#efefef" text-anchor="end">ed25519 path m/44&#x27;/501&#x27;/0&#x27;/0&#x27;</text>
+<path d="M330 392H655.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="667.233" y="405.5" font-size="12" fill="#efefef">225 µs</text>
+<text x="24" y="430" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">ADDRESS</text>
+<text x="316" y="453.5" font-size="13" fill="#efefef" text-anchor="end">Bitcoin P2PKH (1...)</text>
+<path d="M330 440H495.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="507.031" y="453.5" font-size="12" fill="#efefef">16.1 µs</text>
+<text x="316" y="479.5" font-size="13" fill="#efefef" text-anchor="end">Bitcoin P2SH-P2WPKH (3...)</text>
+<path d="M330 466H497.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="509.326" y="479.5" font-size="12" fill="#efefef">16.7 µs</text>
+<text x="316" y="505.5" font-size="13" fill="#efefef" text-anchor="end">Bitcoin P2WPKH (bc1q...)</text>
+<path d="M330 492H532.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="543.981" y="505.5" font-size="12" fill="#efefef">29.6 µs</text>
+<text x="316" y="531.5" font-size="13" fill="#efefef" text-anchor="end">Ethereum EIP-55 (0x...)</text>
+<path d="M330 518H497.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="509.796" y="531.5" font-size="12" fill="#efefef">16.9 µs</text>
+<text x="316" y="557.5" font-size="13" fill="#efefef" text-anchor="end">Solana base58</text>
+<path d="M330 544H427.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="439.513" y="557.5" font-size="12" fill="#efefef">5.3 µs</text>
+<text x="316" y="583.5" font-size="13" fill="#efefef" text-anchor="end">Cosmos bech32</text>
+<path d="M330 570H551.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="563.507" y="583.5" font-size="12" fill="#efefef">40.8 µs</text>
+<text x="24" y="608" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">SIGN</text>
+<text x="316" y="631.5" font-size="13" fill="#efefef" text-anchor="end">Bitcoin signed message</text>
+<path d="M330 618H580.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="592.505" y="631.5" font-size="12" fill="#efefef">65.8 µs</text>
+<text x="316" y="657.5" font-size="13" fill="#efefef" text-anchor="end">Ethereum EIP-191</text>
+<path d="M330 644H583.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="595.825" y="657.5" font-size="12" fill="#efefef">69.4 µs</text>
+<text x="316" y="683.5" font-size="13" fill="#efefef" text-anchor="end">Solana ed25519</text>
+<path d="M330 670H593.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="605.36" y="683.5" font-size="12" fill="#efefef">81.2 µs</text>
+<text x="24" y="708" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">VERIFY</text>
+<text x="316" y="731.5" font-size="13" fill="#efefef" text-anchor="end">Bitcoin signed message</text>
+<path d="M330 718H586.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="598.001" y="731.5" font-size="12" fill="#efefef">72.0 µs</text>
+<text x="316" y="757.5" font-size="13" fill="#efefef" text-anchor="end">Ethereum EIP-191</text>
+<path d="M330 744H588.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="600.509" y="757.5" font-size="12" fill="#efefef">75.0 µs</text>
+<text x="316" y="783.5" font-size="13" fill="#efefef" text-anchor="end">Solana ed25519</text>
+<path d="M330 770H617.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#338ced"/>
+<text x="629.414" y="783.5" font-size="12" fill="#efefef">121 µs</text>
+<text x="24" y="808" font-size="11" fill="#9c9c9c" font-weight="700" letter-spacing="1">END TO END</text>
+<text x="316" y="831.5" font-size="13" fill="#efefef" text-anchor="end">words to all six addresses</text>
+<path d="M330 818H831.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H330Z" fill="#e76624"/>
+<text x="843.35" y="831.5" font-size="12" fill="#efefef">4.07 ms</text>
+<text x="24" y="914" font-size="12" fill="#9c9c9c">Orange: the deliberate cost (PBKDF2 key stretching) and the whole pipeline. Regenerate with tools/bench.py, then tools/figures.py.</text>
+</g>
+</svg>
