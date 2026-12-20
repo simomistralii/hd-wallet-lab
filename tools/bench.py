@@ -30,13 +30,15 @@ OUT = Path(__file__).resolve().parents[1] / "docs" / "assets" / "bench.json"
 
 
 def _processor() -> str:
+    fallback = platform.processor() or platform.machine()
     try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
-            if line.startswith("model name"):
-                return line.split(":", 1)[1].strip()
+        text = Path("/proc/cpuinfo").read_text()
     except OSError:
-        pass
-    return platform.processor() or platform.machine()
+        return fallback  # not Linux: platform's answer is the best there is
+    for line in text.splitlines():
+        if line.startswith("model name"):
+            return line.split(":", 1)[1].strip()
+    return fallback
 
 
 def _time(func: Callable[[], object], repeats: int, min_ns: int) -> float:
