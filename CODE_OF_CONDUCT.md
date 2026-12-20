@@ -7,5 +7,6 @@ rather than people, and do not make anyone feel unwelcome for asking a basic
 question. This is a teaching repository, so basic questions are the point.
 
 Harassment, personal attacks and deliberate cruelty are not welcome, and the
-maintainer will remove them. If something needs a private word, email the
-maintainer at iamsimoka@gmail.com rather than opening a thread.
+maintainer will remove them. If something needs a private word, report it privately through this
+repository's **Security** tab, using **Report a vulnerability**, rather than opening a
+thread; the report is visible only to the maintainer.
