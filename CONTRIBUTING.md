@@ -17,8 +17,8 @@ follow it" as much as "it works".
 
 ```console
 $ pip install -e ".[dev]"
-$ ruff check hdw tests examples
-$ ruff format --check hdw tests examples
+$ ruff check hdw tests examples tools
+$ ruff format --check hdw tests examples tools
 $ mypy hdw
 $ pytest -q
 $ hdw selftest

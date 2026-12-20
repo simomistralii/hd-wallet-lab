@@ -1,30 +1,33 @@
 Educational. Unaudited. Never use real seeds or secrets with this tool.
 
-# hd-wallet-lab
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="hd-wallet-lab: one BIP-39 phrase, two curves, six addresses" width="100%">
+</p>
 
-[![tests](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/codeql.yml/badge.svg)](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/codeql.yml)
-[![PyPI](https://img.shields.io/pypi/v/hd-wallet-lab)](https://pypi.org/project/hd-wallet-lab/)
-[![Python](https://img.shields.io/pypi/pyversions/hd-wallet-lab)](https://pypi.org/project/hd-wallet-lab/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-![Checked against](https://img.shields.io/badge/checked%20against-BIP--39%20%C2%B7%20BIP--32%20%C2%B7%20SLIP--0010%20%C2%B7%20BIP--84%20%C2%B7%20BIP--49-informational)
+<p align="center">
+  <a href="https://github.com/simomistralii/hd-wallet-lab/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/simomistralii/hd-wallet-lab/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/simomistralii/hd-wallet-lab/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/simomistralii/hd-wallet-lab/actions/workflows/codeql.yml/badge.svg"></a>
+  <a href="https://pypi.org/project/hd-wallet-lab/"><img alt="PyPI" src="https://img.shields.io/pypi/v/hd-wallet-lab"></a>
+  <a href="https://pypi.org/project/hd-wallet-lab/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/hd-wallet-lab"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Checked against BIP-39, BIP-32, SLIP-0010, BIP-84, BIP-49" src="https://img.shields.io/badge/checked%20against-BIP--39%20%C2%B7%20BIP--32%20%C2%B7%20SLIP--0010%20%C2%B7%20BIP--84%20%C2%B7%20BIP--49-informational">
+  <img alt="Typed" src="https://img.shields.io/badge/typing-mypy%20clean-2a6db2">
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#performance">Performance</a> ·
+  <a href="#what-the-vectors-prove">Vectors</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#using-it-safely">Using it safely</a>
+</p>
+
+# hd-wallet-lab
 
 One BIP-39 mnemonic in, addresses and signatures out, for Bitcoin, Ethereum,
 Solana and Cosmos. The point is the path between the two: the derivation
 standard every wallet shares, written so you can read it next to the specs.
-
-```mermaid
-flowchart LR
-    M["12-24 words<br/>(BIP-39)"] -->|"PBKDF2-HMAC-SHA512<br/>2048 rounds, + passphrase"| S["64-byte seed"]
-    S -->|"HMAC-SHA512<br/>key 'Bitcoin seed'"| K["secp256k1 master<br/>(BIP-32)"]
-    S -->|"HMAC-SHA512<br/>key 'ed25519 seed'"| E["ed25519 master<br/>(SLIP-0010)"]
-    K -->|"m/44'/0'/0'/0/0"| B1["1... P2PKH"]
-    K -->|"m/49'/0'/0'/0/0"| B2["3... P2SH-P2WPKH"]
-    K -->|"m/84'/0'/0'/0/0"| B3["bc1q... P2WPKH"]
-    K -->|"m/44'/60'/0'/0/0"| ETH["0x... EIP-55"]
-    K -->|"m/44'/118'/0'/0/0"| ATOM["cosmos1... bech32"]
-    E -->|"m/44'/501'/0'/0'<br/>hardened only"| SOL["base58 public key"]
-```
 
 ```console
 $ hdw addresses
@@ -40,6 +43,14 @@ sol         m/44'/501'/0'/0'   HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk
 
 Those are the keys of the BIP-39 test phrase (`abandon ... about`), which is why
 they are safe to print: everyone has them, so nobody's funds are behind them.
+
+| | |
+| --- | --- |
+| **Chains** | Bitcoin (P2PKH, P2SH-P2WPKH, P2WPKH), Ethereum, Solana, Cosmos, plus any you register |
+| **Curves** | secp256k1 through BIP-32, ed25519 through SLIP-0010 |
+| **Referee** | the published BIP-39, BIP-32, SLIP-0010, BIP-84, BIP-49, EIP-55 and BIP-173 vectors |
+| **Size** | the library is under 2,000 lines of Python; the curve arithmetic and hashes come from maintained libraries |
+| **Runs on** | Python 3.10 to 3.13, tested in CI on each |
 
 ## What this is, and what it is not
 
@@ -135,7 +146,32 @@ ok   SLIP-0010 ed25519: 12 parent fingerprints
 10/10 checks passed
 ```
 
-## The five modules
+## How it works
+
+```mermaid
+flowchart LR
+    M["12-24 words<br/>(BIP-39)"] -->|"PBKDF2-HMAC-SHA512<br/>2048 rounds, + passphrase"| S["64-byte seed"]
+    S -->|"HMAC-SHA512<br/>key 'Bitcoin seed'"| K["secp256k1 master<br/>(BIP-32)"]
+    S -->|"HMAC-SHA512<br/>key 'ed25519 seed'"| E["ed25519 master<br/>(SLIP-0010)"]
+    K -->|"m/44'/0'/0'/0/0"| B1["1... P2PKH"]
+    K -->|"m/49'/0'/0'/0/0"| B2["3... P2SH-P2WPKH"]
+    K -->|"m/84'/0'/0'/0/0"| B3["bc1q... P2WPKH"]
+    K -->|"m/44'/60'/0'/0/0"| ETH["0x... EIP-55"]
+    K -->|"m/44'/118'/0'/0/0"| ATOM["cosmos1... bech32"]
+    E -->|"m/44'/501'/0'/0'<br/>hardened only"| SOL["base58 public key"]
+```
+
+Every box below is a real key in the tree for the test phrase, labelled with its
+fingerprint, and every address at the end of a row is what `hdw` derives. The
+picture is drawn by `tools/figures.py` from the library itself, and a test fails if
+it drifts from the code.
+
+<p align="center">
+  <img src="docs/assets/derivation-tree.svg" alt="The six default derivation paths for the BIP-39 test phrase, with the fingerprint of every node and the resulting addresses" width="100%">
+</p>
+
+<details>
+<summary><b>The five modules</b></summary>
 
 | Module | Standard | What it does |
 | --- | --- | --- |
@@ -145,7 +181,10 @@ ok   SLIP-0010 ed25519: 12 parent fingerprints
 | `hdw.addresses` | BIP-44, BIP-49, BIP-84, EIP-55, BIP-173, SLIP-0044 | P2PKH, P2SH-P2WPKH, P2WPKH, Ethereum hex, Solana base58, Cosmos bech32 |
 | `hdw.signing` | Bitcoin signed message, EIP-191, EdDSA | sign and verify, with the recovery-based formats each chain uses |
 
-## The two curves, in one paragraph each
+</details>
+
+<details>
+<summary><b>The two curves, in one paragraph each</b></summary>
 
 **secp256k1** is a short Weierstrass curve: `y² = x³ + 7` over a 256-bit prime
 field, with a base point `G` of prime order `n`. A private key is a number
@@ -163,7 +202,10 @@ key, and EdDSA has no such operation.
 `docs/derivation.md` goes through both in more detail, including why the
 hardened bit exists and what it costs you.
 
-## Why Solana derives differently
+</details>
+
+<details>
+<summary><b>Why Solana derives differently</b></summary>
 
 Three differences, and each has a reason:
 
@@ -179,7 +221,10 @@ Three differences, and each has a reason:
    phrase. This lab uses the four-level path and prints the path with every
    address so the difference is visible.
 
-## Adding a chain
+</details>
+
+<details>
+<summary><b>Adding a chain</b></summary>
 
 A chain is a curve, a path, a key format, an address function and a signing
 scheme. Cosmos is in the repository as the worked example:
@@ -204,6 +249,20 @@ register_chain(
 `hdw addresses` now prints an `osmo1...` address for the same key.
 `docs/adding-a-chain.md` has two more examples, one of which changes a Base58
 version byte instead of a bech32 prefix.
+
+</details>
+
+## Performance
+
+<!-- bench:start -->
+From twelve words to all six addresses takes **4.07 ms**, and **1.48 ms** of that (36%) is PBKDF2 running its 2048 rounds. That cost is on purpose: BIP-39 stretches the phrase so that every guess at a phrase or passphrase pays it too. Walking a chain's whole default path takes 341 µs on secp256k1 and 225 µs on ed25519, and checking a signature takes 72.0 µs to 121 µs.
+
+Measured by `tools/bench.py` (median of 9 runs) with Python 3.13.18 on Intel(R) Xeon(R) Processor @ 2.10GHz, Linux x86_64, on 2026-12-20. Your numbers will differ; the proportions are the lesson.
+<!-- bench:end -->
+
+<p align="center">
+  <img src="docs/assets/bench.svg" alt="Median time per operation on a log scale, from tools/bench.py" width="88%">
+</p>
 
 ## What the vectors prove
 
@@ -231,7 +290,7 @@ independent implementations used to check the signature formats.
 ```console
 $ pip install -e ".[dev]"
 $ pytest -q
-$ ruff check hdw tests examples
+$ ruff check hdw tests examples tools
 $ mypy hdw
 ```
 
@@ -248,8 +307,21 @@ README and in `docs/adding-a-chain.md`.
 CI runs all of it on Python 3.10 through 3.13, builds the wheel, installs it into
 a clean environment, runs `hdw selftest` from the wheel, and then runs the
 end-to-end suite against that wheel from outside the checkout, failing if the
-tests imported the source tree by mistake. CodeQL scans the code and the
+tests imported the source tree by mistake. `tests/test_figures.py` redraws every
+figure on this page and fails if a committed one no longer matches the code. CodeQL scans the code and the
 workflows, and Dependabot keeps the dependencies and actions current.
+
+## Documentation
+
+| Read | For |
+| --- | --- |
+| [`docs/derivation.md`](docs/derivation.md) | the two curves, the hardened bit, and every address formula in one table |
+| [`docs/adding-a-chain.md`](docs/adding-a-chain.md) | registering a chain, with three worked examples that the tests run |
+| [`docs/vectors.md`](docs/vectors.md) | where each vector file comes from and what it pins down |
+| [`docs/threat-model.md`](docs/threat-model.md) | what this lab defends against, and the much longer list of what it does not |
+| [`examples/walkthrough.py`](examples/walkthrough.py) | one phrase to a signature, printing every intermediate value |
+| [`tools/bench.py`](tools/bench.py), [`tools/figures.py`](tools/figures.py) | the timings and the figures on this page, and how to regenerate them |
+| [`CHANGELOG.md`](CHANGELOG.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | what changed, how to help, how to report a problem |
 
 ## Using it safely
 
