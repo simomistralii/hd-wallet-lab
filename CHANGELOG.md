@@ -4,6 +4,32 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `--mnemonic ""` (for example `--mnemonic "$PHRASE"` with an empty variable) now
+  fails with exit status 2. It used to fall back to the public test phrase and
+  print that phrase's addresses with exit status 0.
+- Derivation paths accept ASCII digits only. `str.isdigit()` also accepted digits
+  from other scripts, so `m/٤٤'` silently derived `m/44'`, and a superscript such
+  as `²` raised a bare `ValueError` instead of a `PathError`.
+- A Bitcoin signed message whose header byte claims an uncompressed key is now
+  reported as invalid for the `btc-segwit` and `btc-p2sh` chains. It used to
+  raise `AddressError`, because a SegWit address cannot be built from an
+  uncompressed key.
+- The `p2pkh_address` docstring gave Litecoin's version byte as 0x05; it is 0x30.
+
+### Added
+
+- `tests/test_e2e.py`: end-to-end tests that drive the installed `hdw` from
+  outside the checkout. They check the BIP-84 and BIP-49 published keys and
+  addresses, every way of passing a phrase, sign and verify with three kinds of
+  forgery on every chain, bad input, and the documented examples.
+- CI runs that suite against the built wheel, with a guard that fails if the
+  tests imported the source tree instead; adds CodeQL, Dependabot, issue forms
+  and a pull request template.
+
 ## 0.1.0 (2026-12-20)
 
 First release: the five modules, plus Cosmos as the worked example of adding a

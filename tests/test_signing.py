@@ -102,3 +102,14 @@ def test_signature_records_the_chain_and_scheme(wallet: Wallet) -> None:
     assert data["chain"] == "sol"
     assert data["scheme"] == "ed25519-raw"
     assert data["address"] == signature.address
+
+
+@pytest.mark.parametrize("chain", ["btc-segwit", "btc-p2sh"])
+def test_an_uncompressed_header_on_a_segwit_chain_is_invalid_not_an_error(
+    wallet: Wallet, chain: str
+) -> None:
+    signature = wallet.sign(chain, MESSAGE)
+    raw = bytearray(base64.b64decode(signature.signature))
+    raw[0] -= 4  # header 27..30: "the key was uncompressed", which SegWit cannot have
+    forged = base64.b64encode(bytes(raw)).decode("ascii")
+    assert wallet.verify(chain, signature.address, MESSAGE, forged) is False

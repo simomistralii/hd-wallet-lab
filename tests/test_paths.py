@@ -52,3 +52,15 @@ def test_is_hardened() -> None:
 def test_refusals(path: str, reason: str) -> None:
     with pytest.raises(PathError, match=reason):
         parse_path(path)
+
+
+@pytest.mark.parametrize(
+    "segment",
+    ["\u0664\u0664'", "\u00b2", "\uff11", "\u0661"],
+    ids=["arabic-indic", "superscript", "fullwidth", "arabic-indic-one"],
+)
+def test_only_ascii_digits_are_indexes(segment: str) -> None:
+    # str.isdigit() says yes to all of these. A path index is ASCII or an error:
+    # "٤٤'" must not quietly derive the key at 44'.
+    with pytest.raises(PathError, match="not a number"):
+        parse_path(f"m/{segment}")

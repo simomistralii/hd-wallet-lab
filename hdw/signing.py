@@ -192,7 +192,13 @@ def verify(chain, address: str, message: str, signature: str) -> bool:
             return False
         if not compressed:
             public_key = PublicKey(public_key).format(compressed=False)
-        return address.strip() == chain.address(public_key)
+        try:
+            expected = chain.address(public_key)
+        except AddressError:
+            # SegWit addresses only exist for compressed keys, so a signature whose
+            # header says "uncompressed" cannot belong to one. That is a "no".
+            return False
+        return address.strip() == expected
     if scheme in ("eip191", "sha256-recoverable"):
         raw, recovery_id = _parse_65(signature)
         digest = eip191_digest(message) if scheme == "eip191" else sha256(message.encode("utf-8"))

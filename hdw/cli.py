@@ -14,7 +14,7 @@ import sys
 
 from . import __version__, bip39
 from .chains import chain_names, get_chain
-from .errors import HDWalletError
+from .errors import HDWalletError, MnemonicError
 from .selfcheck import run as run_selftest
 from .wallet import Wallet
 
@@ -37,7 +37,11 @@ def _add_mnemonic(parser: argparse.ArgumentParser) -> None:
 
 
 def _read_mnemonic(args: argparse.Namespace) -> str:
-    if args.mnemonic:
+    # ``is not None``, not truthiness: ``--mnemonic "$PHRASE"`` with an empty
+    # variable must fail, not quietly derive the public test phrase's keys.
+    if args.mnemonic is not None:
+        if not args.mnemonic.strip():
+            raise MnemonicError("--mnemonic was given but is empty")
         return args.mnemonic
     if args.mnemonic_file:
         with open(args.mnemonic_file, encoding="utf-8") as handle:

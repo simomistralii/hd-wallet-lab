@@ -1,0 +1,36 @@
+name: Wrong key, address or signature
+description: The lab derives, encodes, signs or verifies something differently from a standard or another implementation.
+labels: [correctness]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a seed phrase that protects anything.** A phrase from the BIP-39
+        test vectors (for example `abandon ... about`) reproduces any derivation bug.
+  - type: input
+    id: command
+    attributes:
+      label: Command or code
+      description: The exact `hdw ...` command, or a few lines of Python.
+      placeholder: hdw derive --chain btc-segwit --path "m/84'/0'/0'/0/0" --json
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What the lab printed
+      render: console
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should print, and where that value comes from
+      description: A BIP or SLIP test vector, a chain's documentation, or an independent implementation (name and version).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `hdw --version` and `python --version`.

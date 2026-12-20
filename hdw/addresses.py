@@ -55,7 +55,7 @@ def p2pkh_address(public_key: bytes, version: int = 0x00) -> str:
     """Base58Check over a version byte and HASH160 of the key.
 
     ``version`` is what makes the same key a different address on a different
-    Bitcoin-derived chain: 0x00 on Bitcoin, 0x1e on Dogecoin, 0x05 on Litecoin.
+    Bitcoin-derived chain: 0x00 on Bitcoin, 0x1e on Dogecoin, 0x30 on Litecoin.
     """
     if not 0 <= version <= 0xFF:
         raise AddressError(f"version byte {version} does not fit in one byte")

@@ -1,11 +1,24 @@
 name: tests
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
+    name: Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
@@ -54,3 +67,11 @@ jobs:
           # A wrong message must exit non-zero: a verifier that always says yes is worse than none.
           if "$bin/hdw" verify --chain eth --address "$(cat addr.txt)" --message "wheel test!" --signature "$(cat sig.txt)"; then exit 1; fi
           "$bin/python" -m hdw --version
+      - name: End-to-end tests against the installed wheel, from outside the checkout
+        run: |
+          "$RUNNER_TEMP/wheel-env/bin/pip" install pytest
+          cd "$RUNNER_TEMP"
+          # HDW_E2E_INSTALLED makes the suite fail if it imported this checkout
+          # instead of the wheel, so a pass here is a pass for what users install.
+          HDW_E2E_INSTALLED=1 "$RUNNER_TEMP/wheel-env/bin/pytest" -p no:cacheprovider \
+            "$GITHUB_WORKSPACE/tests/test_e2e.py"
