@@ -1,0 +1,56 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check hdw tests examples
+      - run: ruff format --check hdw tests examples
+      - run: mypy hdw
+      - run: pytest -q --cov=hdw --cov-report=term-missing --cov-report=xml
+      - name: Coverage summary
+        if: matrix.python == '3.12'
+        run: |
+          echo "### Coverage" >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Official vectors
+        run: hdw selftest
+      - name: Worked example
+        run: python examples/walkthrough.py
+      - name: Build and check the package
+        run: |
+          python -m build
+          python -m twine check dist/*
+      - name: Install the wheel in a clean environment and run it
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          "$RUNNER_TEMP/wheel-env/bin/pip" install "$GITHUB_WORKSPACE"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          bin="$RUNNER_TEMP/wheel-env/bin"
+          "$bin/hdw" selftest
+          "$bin/hdw" addresses --json > addresses.json
+          "$bin/python" - <<'PY'
+          import json
+          rows = {row["chain"]: row["address"] for row in json.load(open("addresses.json"))}
+          assert rows["eth"] == "0x9858EfFD232B4033E47d90003D41EC34EcaEda94", rows
+          assert rows["sol"] == "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk", rows
+          assert rows["btc-p2sh"] == "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf", rows
+          print("addresses from the wheel are the published ones")
+          PY
+          "$bin/hdw" sign --chain eth --message "wheel test" --json > signed.json
+          "$bin/python" -c 'import json; d=json.load(open("signed.json")); open("addr.txt","w").write(d["address"]); open("sig.txt","w").write(d["signature"])'
+          "$bin/hdw" verify --chain eth --address "$(cat addr.txt)" --message "wheel test" --signature "$(cat sig.txt)"
+          # A wrong message must exit non-zero: a verifier that always says yes is worse than none.
+          if "$bin/hdw" verify --chain eth --address "$(cat addr.txt)" --message "wheel test!" --signature "$(cat sig.txt)"; then exit 1; fi
+          "$bin/python" -m hdw --version

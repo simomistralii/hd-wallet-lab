@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hd-wallet-lab"
+version = "0.1.0"
+description = "One BIP-39 mnemonic to addresses and signatures on Bitcoin, Ethereum, Solana and Cosmos: a small, tested lab for the derivation standard every wallet shares."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Simo Ka"}]
+keywords = [
+  "bip39",
+  "bip32",
+  "slip-0010",
+  "hd wallet",
+  "key derivation",
+  "secp256k1",
+  "ed25519",
+  "bitcoin",
+  "ethereum",
+  "solana",
+  "education",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Education",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+  "Typing :: Typed",
+]
+dependencies = [
+  "coincurve>=20.0",
+  "cryptography>=42.0",
+  "pycryptodome>=3.20",
+]
+
+[project.urls]
+Homepage = "https://github.com/simomistralii/hd-wallet-lab"
+Documentation = "https://github.com/simomistralii/hd-wallet-lab#readme"
+Issues = "https://github.com/simomistralii/hd-wallet-lab/issues"
+Repository = "https://github.com/simomistralii/hd-wallet-lab"
+Changelog = "https://github.com/simomistralii/hd-wallet-lab/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "build", "twine"]
+docs = ["mkdocs", "mkdocs-material", "pymdown-extensions"]
+
+[project.scripts]
+hdw = "hdw.cli:main"
+
+[tool.setuptools]
+packages = ["hdw"]
+
+[tool.setuptools.package-data]
+hdw = ["py.typed", "wordlist/*.txt", "vectors/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+files = ["hdw"]
+
+[tool.coverage.run]
+branch = true
+source = ["hdw"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+  "raise AssertionError",
+]

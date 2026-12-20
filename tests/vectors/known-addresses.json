@@ -1,0 +1,28 @@
+{
+  "source": "Cross-checked against bip_utils 2.x on 2026-12-20; the abandon-about values are the published ones for these BIP-44/49/84 paths (they appear in the BIP-49 and BIP-84 documentation and in Trezor's test suites), and every chain agrees with bip_utils' independent implementation.",
+  "note": "One phrase whose keys everyone publishes, and one from the BIP-39 vector list, so a single lucky value cannot pass the test.",
+  "phrases": {
+    "bip39-abandon-about": {
+      "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      "addresses": {
+        "btc": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+        "btc-p2sh": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+        "btc-segwit": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+        "cosmos": "cosmos19rl4cm2hmr8afy4kldpxz3fka4jguq0auqdal4",
+        "eth": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "sol": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk"
+      }
+    },
+    "bip39-legal-winner": {
+      "mnemonic": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+      "addresses": {
+        "btc": "1EBuf21icKTE5m3HWVndKx2bTxvqrWCqV6",
+        "btc-p2sh": "362rpGzFSAYLPEbHpKDsUezXUhXFVsDCDV",
+        "btc-segwit": "bc1qgkju4yvvtuz0s8vqn837q396jezu2h8ex7gk98",
+        "cosmos": "cosmos1avgyh77ycn997ja45q5q8ss8y9mr424jq6zn4p",
+        "eth": "0x58A57ed9d8d624cBD12e2C467D34787555bB1b25",
+        "sol": "BLeUXTx9thHGT7VJUtF9vHEmfMDgW1nnKZ9UVer2CoLX"
+      }
+    }
+  }
+}

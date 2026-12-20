@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this lab in teaching or research, cite it as below."
+title: "hd-wallet-lab: one mnemonic to addresses and signatures on several chains"
+type: software
+authors:
+  - family-names: Ka
+    given-names: Simo
+repository-code: "https://github.com/simomistralii/hd-wallet-lab"
+url: "https://github.com/simomistralii/hd-wallet-lab"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-20
+keywords:
+  - bip39
+  - bip32
+  - slip-0010
+  - key derivation
+  - secp256k1
+  - ed25519
+  - bitcoin
+  - ethereum
+  - solana
+abstract: >-
+  A small Python lab that turns one BIP-39 mnemonic into addresses and message
+  signatures for Bitcoin, Ethereum, Solana and Cosmos. It implements BIP-39,
+  BIP-32, SLIP-0010 and the address encodings itself, delegates secp256k1 and
+  ed25519 arithmetic to maintained libraries, and checks itself against the
+  official BIP-39, BIP-32 and SLIP-0010 test vectors. It builds no transactions,
+  touches no network, stores nothing, and is unaudited: it is for learning how
+  wallets derive keys, not for holding value.
