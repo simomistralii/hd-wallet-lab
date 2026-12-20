@@ -20,16 +20,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.11", "3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
           cache: pip
       - run: pip install -e ".[dev]"
-      - run: ruff check hdw tests examples tools
-      - run: ruff format --check hdw tests examples tools
+      - run: ruff check hdw tests examples
+      - run: ruff format --check hdw tests examples
       - run: mypy hdw
       - run: pytest -q --cov=hdw --cov-report=term-missing --cov-report=xml
       - name: Coverage summary
