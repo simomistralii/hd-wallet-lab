@@ -2,9 +2,29 @@ Educational. Unaudited. Never use real seeds or secrets with this tool.
 
 # hd-wallet-lab
 
+[![tests](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/codeql.yml/badge.svg)](https://github.com/simomistralii/hd-wallet-lab/actions/workflows/codeql.yml)
+[![PyPI](https://img.shields.io/pypi/v/hd-wallet-lab)](https://pypi.org/project/hd-wallet-lab/)
+[![Python](https://img.shields.io/pypi/pyversions/hd-wallet-lab)](https://pypi.org/project/hd-wallet-lab/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Checked against](https://img.shields.io/badge/checked%20against-BIP--39%20%C2%B7%20BIP--32%20%C2%B7%20SLIP--0010%20%C2%B7%20BIP--84%20%C2%B7%20BIP--49-informational)
+
 One BIP-39 mnemonic in, addresses and signatures out, for Bitcoin, Ethereum,
 Solana and Cosmos. The point is the path between the two: the derivation
 standard every wallet shares, written so you can read it next to the specs.
+
+```mermaid
+flowchart LR
+    M["12-24 words<br/>(BIP-39)"] -->|"PBKDF2-HMAC-SHA512<br/>2048 rounds, + passphrase"| S["64-byte seed"]
+    S -->|"HMAC-SHA512<br/>key 'Bitcoin seed'"| K["secp256k1 master<br/>(BIP-32)"]
+    S -->|"HMAC-SHA512<br/>key 'ed25519 seed'"| E["ed25519 master<br/>(SLIP-0010)"]
+    K -->|"m/44'/0'/0'/0/0"| B1["1... P2PKH"]
+    K -->|"m/49'/0'/0'/0/0"| B2["3... P2SH-P2WPKH"]
+    K -->|"m/84'/0'/0'/0/0"| B3["bc1q... P2WPKH"]
+    K -->|"m/44'/60'/0'/0/0"| ETH["0x... EIP-55"]
+    K -->|"m/44'/118'/0'/0/0"| ATOM["cosmos1... bech32"]
+    E -->|"m/44'/501'/0'/0'<br/>hardened only"| SOL["base58 public key"]
+```
 
 ```console
 $ hdw addresses
@@ -188,7 +208,8 @@ version byte instead of a bech32 prefix.
 ## What the vectors prove
 
 Every number below comes from a published vector, not from this code's own
-output. `hdw selftest` runs them against the installed package.
+output. `hdw selftest` runs the BIP-39, BIP-32 and SLIP-0010 rows against the
+installed package; the test suite runs all of them.
 
 | Source | What it pins down |
 | --- | --- |
@@ -199,6 +220,8 @@ output. `hdw selftest` runs them against the installed package.
 | EIP-55 test list (8 addresses) | the mixed-case checksum, including the all-lower and all-upper cases |
 | BIP-173 vectors (3 valid, 11 invalid) | bech32 checksums, and the addresses this module must refuse |
 | Two published phrases, five chains | address encodings, cross-checked against `bip_utils` |
+| BIP-84 test vectors (root, account, 3 leaves) | zprv/zpub at the root and account, WIF private key, public key and `bc1q...` address at `0/0`, `0/1` and `1/0` |
+| BIP-49 test vector (testnet) | uprv/upub at the root and account, private and public key, redeem script and `2...` P2SH address |
 
 `docs/vectors.md` names each file and what it is for, including the two
 independent implementations used to check the signature formats.
@@ -213,8 +236,20 @@ $ mypy hdw
 ```
 
 The suite runs the shipped vectors, the CLI as a subprocess, and the examples in
-this README. CI runs it on Python 3.10 through 3.13, builds the wheel, installs
-it into a clean environment, and runs `hdw selftest` from the wheel.
+this README. `tests/test_e2e.py` is the end-to-end layer: every test starts a
+fresh process in an empty directory outside the checkout and drives the installed
+`hdw` the way a user does. It covers the BIP-84 and BIP-49 published keys and
+addresses, each way of passing a phrase (`--mnemonic`, `--mnemonic-file`,
+`--stdin`, `--passphrase`), a sign and verify round trip on every chain with a
+changed message, a different signer and a damaged signature, nineteen kinds of
+bad input that must exit with status 2 and a one-line error, and the code in this
+README and in `docs/adding-a-chain.md`.
+
+CI runs all of it on Python 3.10 through 3.13, builds the wheel, installs it into
+a clean environment, runs `hdw selftest` from the wheel, and then runs the
+end-to-end suite against that wheel from outside the checkout, failing if the
+tests imported the source tree by mistake. CodeQL scans the code and the
+workflows, and Dependabot keeps the dependencies and actions current.
 
 ## Using it safely
 

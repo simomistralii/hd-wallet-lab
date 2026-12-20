@@ -1,0 +1,25 @@
+name: Add a chain or address format
+description: Propose a chain for the registry, with the vector that would prove it right.
+labels: [enhancement]
+body:
+  - type: input
+    id: chain
+    attributes:
+      label: Chain
+      placeholder: Litecoin, P2WPKH (ltc1...)
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: Curve, default path, key format, address encoding, message-signing scheme
+      description: See docs/adding-a-chain.md for what each of these means.
+    validations:
+      required: true
+  - type: textarea
+    id: vector
+    attributes:
+      label: A published address for a public test phrase
+      description: A chain is not finished without a known-address vector and its source.
+    validations:
+      required: true

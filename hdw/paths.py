@@ -34,7 +34,9 @@ def parse_path(path: str) -> list[int]:
             raise PathError(f"path {path!r} has an empty segment at position {position}")
         hardened = part[-1] in _HARDENED_MARKERS
         digits = part[:-1] if hardened else part
-        if not digits.isdigit():
+        # ASCII only: str.isdigit() also accepts digits from other scripts ("٤٤")
+        # and superscripts ("²"), which would silently derive, or crash in int().
+        if not (digits.isascii() and digits.isdigit()):
             raise PathError(f"segment {part!r} of path {path!r} is not a number")
         value = int(digits)
         if value > MAX_INDEX:
