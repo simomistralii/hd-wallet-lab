@@ -14,8 +14,7 @@ input that reproduces it.
 
 For anything sensitive, such as a signature that verifies when it should not,
 use GitHub's private vulnerability reporting: the **Security** tab of this
-repository, then **Report a vulnerability**. If that button is not shown, email
-**iamsimoka@gmail.com** with the subject `[security] hd-wallet-lab`. The
+repository, then **Report a vulnerability**. That button is the only reporting channel: there is no security email address. The
 [shared security policy](https://github.com/simomistralii/.github/blob/main/SECURITY.md) says what happens next.
 
 Please do not test with a phrase that holds funds, and do not include a real seed
