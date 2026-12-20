@@ -8,10 +8,15 @@ anything real.
 
 ## Reporting a problem
 
-If you find a defect in the implementation of a standard (a wrong derivation, a
-wrong address encoding, a signature that verifies when it should not), open an
-issue with the input that reproduces it, or email the maintainer if the issue is
-sensitive.
+A defect that disagrees with a standard but puts nobody at risk (a wrong
+derivation found with a test vector, say) is welcome as a normal issue with the
+input that reproduces it.
+
+For anything sensitive, such as a signature that verifies when it should not,
+use GitHub's private vulnerability reporting: the **Security** tab of this
+repository, then **Report a vulnerability**. If that button is not shown, email
+**iamsimoka@gmail.com** with the subject `[security] hd-wallet-lab`. The
+[shared security policy](https://github.com/simomistralii/.github/blob/main/SECURITY.md) says what happens next.
 
 Please do not test with a phrase that holds funds, and do not include a real seed
 phrase in a report. A phrase from the test vectors is enough to reproduce any
