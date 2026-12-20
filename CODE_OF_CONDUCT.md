@@ -8,4 +8,4 @@ question. This is a teaching repository, so basic questions are the point.
 
 Harassment, personal attacks and deliberate cruelty are not welcome, and the
 maintainer will remove them. If something needs a private word, email the
-maintainer rather than opening a thread.
+maintainer at iamsimoka@gmail.com rather than opening a thread.
