@@ -26,6 +26,13 @@ All notable changes to this project are recorded here. The format follows
   outside the checkout. They check the BIP-84 and BIP-49 published keys and
   addresses, every way of passing a phrase, sign and verify with three kinds of
   forgery on every chain, bad input, and the documented examples.
+- `tools/bench.py` times every step from phrase to address and writes
+  `docs/assets/bench.json`; `tools/figures.py` draws the README's animated
+  banner, the derivation-tree diagram and the timing chart from the library and
+  that file, and writes the README's performance paragraph. `tests/test_figures.py`
+  fails if a committed figure or number no longer matches the code.
+- README front page: banner, badge row, section links, an at-a-glance table, the
+  generated figures, folded reference sections and a documentation map.
 - CI runs that suite against the built wheel, with a guard that fails if the
   tests imported the source tree instead; adds CodeQL, Dependabot, issue forms
   and a pull request template.

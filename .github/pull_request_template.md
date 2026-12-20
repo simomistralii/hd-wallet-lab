@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] `ruff check hdw tests examples` and `ruff format --check hdw tests examples`
+- [ ] `ruff check hdw tests examples tools` and `ruff format --check hdw tests examples tools`
 - [ ] `mypy hdw`
 - [ ] `pytest -q` (unit, README and end-to-end tests)
 - [ ] `hdw selftest`

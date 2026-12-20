@@ -28,7 +28,7 @@ from pathlib import Path
 import pytest
 from conftest import MNEMONIC, load_vector
 
-import hdw as hdw_package
+from hdw import __file__ as hdw_init
 from hdw import __version__, base58
 from hdw.addresses import p2sh_address, p2wpkh_redeem_script
 from hdw.bip32 import ExtendedKey
@@ -125,7 +125,7 @@ def test_the_package_under_test_is_the_installed_one(tmp_path: Path) -> None:
         # The wheel job: the code must come from site-packages, not this checkout,
         # both in the subprocesses and in this test process.
         assert REPO not in location.parents, f"imported from the checkout: {location}"
-        here = Path(hdw_package.__file__).resolve()
+        here = Path(hdw_init).resolve()
         assert REPO not in here.parents, f"tests imported the checkout: {here}"
     assert location.name == "__init__.py"
 
