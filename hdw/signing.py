@@ -47,7 +47,13 @@ ETHEREUM_MESSAGE_PREFIX = b"\x19Ethereum Signed Message:\n"
 
 
 def _varint(number: int) -> bytes:
-    """Bitcoin's compact size prefix, as used by the signed-message format."""
+    """Bitcoin's compact size prefix, as used by the signed-message format.
+
+    Below 253 the length is the single byte itself. ``0xfd``, ``0xfe`` and
+    ``0xff`` are escapes that announce two, four or eight little-endian bytes,
+    so a 253-byte message is written ``0xfd 0xfd 0x00`` and not ``0xfd`` alone.
+    ``docs/derivation.md`` shows the layout this prefix sits in.
+    """
     if number < 0xFD:
         return bytes([number])
     if number <= 0xFFFF:
@@ -60,6 +66,10 @@ def _varint(number: int) -> bytes:
 def bitcoin_message_digest(message: str) -> bytes:
     """Double SHA-256 of the length-prefixed message, wrapped in Bitcoin's header."""
     body = message.encode("utf-8")
+    # Both fields carry their own length: the header's is 24 bytes, 0x18, newline
+    # included, and the message's counts UTF-8 bytes rather than characters. Bitcoin
+    # Core writes the two as strings into one stream, so a verifier that rebuilt them
+    # any other way would hash different bytes.
     payload = (
         _varint(len(BITCOIN_MESSAGE_PREFIX)) + BITCOIN_MESSAGE_PREFIX + _varint(len(body)) + body
     )
@@ -124,7 +134,8 @@ def sign(chain, private_key: bytes, message: str, address: str) -> Signature:
     if scheme == "bitcoin-message":
         digest = bitcoin_message_digest(message)
         raw, recovery_id = _sign_secp256k1(private_key, digest)
-        header = 27 + recovery_id + 4  # +4: the key we signed with is compressed
+        # 65 bytes: this header, then r and s. The +4 marks a compressed key.
+        header = 27 + recovery_id + 4
         blob = base64.b64encode(bytes([header]) + raw).decode("ascii")
         return Signature(chain.name, scheme, address, message, blob, recovery_id)
     if scheme == "eip191":
