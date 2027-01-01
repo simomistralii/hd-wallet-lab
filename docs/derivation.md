@@ -117,6 +117,52 @@ script hash, and the script inside is `OP_0 PUSH20 <key hash>`. Two purposes for
 the same key hash, because a wallet needs to know which encoding it is looking
 at before it can build the input that spends it.
 
+## What `hdw sign` signs
+
+Signing a message does not hash the message on its own. The bytes hashed are a
+payload of four parts, joined:
+
+```
+CompactSize(24)  "Bitcoin Signed Message:\n"  CompactSize(len(message))  message
+```
+
+The first field is the header's length in bytes, 24, written as a CompactSize:
+`0x18`. Then the header itself, those 24 ASCII bytes with the newline included.
+Then the message's own length, also as a CompactSize, then the message in UTF-8.
+The digest is double SHA-256 of the four parts, which is what
+`bitcoin_message_digest` in `hdw/signing.py` builds.
+
+CompactSize is Bitcoin's length prefix: one byte below 253, then `0xfd` and two
+little-endian bytes up to 65535, `0xfe` and four bytes, `0xff` and eight. The
+length it records counts bytes, not characters, because the signature covers the
+encoding:
+
+| Message | Characters | UTF-8 bytes | Prefix |
+| --- | --- | --- | --- |
+| `A` | 1 | 1 | `01` |
+| `가` | 1 | 3 | `03` |
+| `hello from hd-wallet-lab` | 24 | 24 | `18` |
+
+For `A` the whole payload is `18`, then
+`42697463696e205369676e6564204d6573736167653a0a`, then `01`, then `41`.
+
+The header carries its own prefix because Bitcoin Core writes the two fields as
+strings into one stream, and a verifier has to rebuild that stream byte for byte.
+Stating both lengths means the boundary between header and message is declared
+rather than guessed, so a message that happens to begin with the header's bytes
+cannot be mistaken for one.
+
+That table came from [minikwave](https://github.com/minikwave), whose note on
+issue #1 made the point in one line: a character and a byte are not the same
+thing here.
+
+The base64 that `hdw sign` prints is not this payload. It is the signature: one
+header byte, then `r` and `s`, 65 bytes in all. The header byte is
+`27 + recovery id`, plus 4 when the signing key was compressed, and it is what
+lets `hdw verify` recover the public key from the message and the signature
+alone. The vectors in `docs/vectors.md` check the result against
+`python-bitcoinlib`, which implements the same format independently.
+
 ## See also
 
 * BIP-32: <https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki>
